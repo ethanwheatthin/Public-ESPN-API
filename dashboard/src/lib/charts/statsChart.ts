@@ -1,5 +1,5 @@
 import type { AthleteStats, StatDef } from '$lib/api/sportsData';
-import { AXIS, PALETTE, TOOLTIP, type ChartOption } from './echarts';
+import { AXIS, INK, LEGEND, LINE, MUTED, PALETTE, TOOLTIP, type ChartOption } from './echarts';
 
 /** Top-N horizontal bar leaderboard for one stat. */
 export function leaderBars(athletes: AthleteStats[], stat: StatDef, top = 20): ChartOption {
@@ -16,8 +16,8 @@ export function leaderBars(athletes: AthleteStats[], stat: StatDef, top = 20): C
 			{
 				type: 'bar',
 				name: stat.displayName,
-				data: rows.map((a, i) => ({ value: a.stats[stat.key].value, itemStyle: { color: i < 3 ? PALETTE[0] : '#b71c1c' } })),
-				label: { show: true, position: 'right', color: '#e5e7eb' },
+				data: rows.map((a, i) => ({ value: a.stats[stat.key].value, itemStyle: { color: i < 3 ? PALETTE[0] : '#A8C3B6' } })),
+				label: { show: true, position: 'right', color: INK },
 				itemStyle: { borderRadius: [0, 4, 4, 0] }
 			}
 		]
@@ -30,13 +30,13 @@ export function athleteRadar(selected: AthleteStats[], all: AthleteStats[], stat
 	const max = (k: string) => Math.max(...all.map((a) => Math.abs(a.stats[k]?.value ?? 0)), 1);
 	return {
 		tooltip: { ...TOOLTIP },
-		legend: { data: selected.map((a) => a.name), textStyle: { color: '#9ca3af' }, bottom: 0 },
+		legend: { ...LEGEND, data: selected.map((a) => a.name), bottom: 0 },
 		radar: {
 			indicator: usable.map((s) => ({ name: s.label, max: max(s.key) })),
-			axisName: { color: '#9ca3af' },
-			splitLine: { lineStyle: { color: '#374151' } },
+			axisName: { color: MUTED },
+			splitLine: { lineStyle: { color: LINE } },
 			splitArea: { show: false },
-			axisLine: { lineStyle: { color: '#374151' } }
+			axisLine: { lineStyle: { color: LINE } }
 		},
 		series: [
 			{
@@ -58,7 +58,7 @@ export function athleteBreakdown(a: AthleteStats, stats: StatDef[]): ChartOption
 	return {
 		tooltip: { ...TOOLTIP, trigger: 'axis', axisPointer: { type: 'shadow' } },
 		grid: { left: 50, right: 20, top: 20, bottom: 60 },
-		xAxis: { type: 'category', data: rows.map((s) => s.label), ...AXIS, axisLabel: { color: '#9ca3af', rotate: 45 } },
+		xAxis: { type: 'category', data: rows.map((s) => s.label), ...AXIS, axisLabel: { color: MUTED, rotate: 45 } },
 		yAxis: { type: 'value', ...AXIS },
 		series: [{ type: 'bar', data: rows.map((s) => a.stats[s.key].value), itemStyle: { color: PALETTE[1], borderRadius: [4, 4, 0, 0] } }]
 	};

@@ -16,9 +16,7 @@
 	} = $props();
 
 	const sportList = $derived(sports ?? Object.keys(SPORT_INFO).filter((s) => SPORTS_LEAGUES[s]?.length));
-	const leagueList = $derived(
-		(SPORTS_LEAGUES[sport] ?? []).filter((l) => !leagues?.[sport] || leagues[sport].includes(l.slug))
-	);
+	const leagueList = $derived((SPORTS_LEAGUES[sport] ?? []).filter((l) => !leagues?.[sport] || leagues[sport].includes(l.slug)));
 
 	function pickSport(s: string) {
 		sport = s;
@@ -27,19 +25,17 @@
 	}
 </script>
 
-<div class="flex flex-col gap-3">
-	<div class="flex gap-2 overflow-x-auto pb-1">
+<div class="flex flex-wrap items-center gap-3">
+	<div class="segmented" role="tablist" aria-label="Sport">
 		{#each sportList as s}
-			<button class="chip {sport === s ? 'chip-active' : ''}" onclick={() => pickSport(s)}>
-				{SPORT_INFO[s]?.icon} {SPORT_INFO[s]?.name ?? s}
+			<button role="tab" aria-selected={sport === s} class="chip {sport === s ? 'chip-active' : ''}" onclick={() => pickSport(s)}>
+				{SPORT_INFO[s]?.name ?? s}
 			</button>
 		{/each}
 	</div>
 	{#if leagueList.length > 1}
-		<select class="select select-sm bg-espn-dark/80 border-gray-700 w-full max-w-xs" bind:value={league} aria-label="League">
-			{#each leagueList as l}
-				<option value={l.slug}>{l.name}</option>
-			{/each}
+		<select class="select select-sm bg-surface border-line w-auto max-w-xs" bind:value={league} aria-label="League">
+			{#each leagueList as l}<option value={l.slug}>{l.name}</option>{/each}
 		</select>
 	{/if}
 </div>

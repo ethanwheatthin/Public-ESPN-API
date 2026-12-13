@@ -12,16 +12,16 @@
 	}
 
 	const FEEDS: Feed[] = [
-		{ id: 'all', label: '🔥 All' },
-		{ id: 'nfl', label: '🏈 NFL', sport: 'football', league: 'nfl' },
-		{ id: 'nba', label: '🏀 NBA', sport: 'basketball', league: 'nba' },
-		{ id: 'mlb', label: '⚾ MLB', sport: 'baseball', league: 'mlb' },
-		{ id: 'nhl', label: '🏒 NHL', sport: 'hockey', league: 'nhl' },
-		{ id: 'cfb', label: '🎓 College FB', sport: 'football', league: 'college-football' },
-		{ id: 'cbb', label: '🎓 College BB', sport: 'basketball', league: 'mens-college-basketball' },
-		{ id: 'epl', label: '⚽ Premier League', sport: 'soccer', league: 'eng.1' },
-		{ id: 'mls', label: '⚽ MLS', sport: 'soccer', league: 'usa.1' },
-		{ id: 'wnba', label: '🏀 WNBA', sport: 'basketball', league: 'wnba' }
+		{ id: 'all', label: 'All' },
+		{ id: 'nfl', label: 'NFL', sport: 'football', league: 'nfl' },
+		{ id: 'nba', label: 'NBA', sport: 'basketball', league: 'nba' },
+		{ id: 'mlb', label: 'MLB', sport: 'baseball', league: 'mlb' },
+		{ id: 'nhl', label: 'NHL', sport: 'hockey', league: 'nhl' },
+		{ id: 'cfb', label: 'College FB', sport: 'football', league: 'college-football' },
+		{ id: 'cbb', label: 'College BB', sport: 'basketball', league: 'mens-college-basketball' },
+		{ id: 'epl', label: 'Premier League', sport: 'soccer', league: 'eng.1' },
+		{ id: 'mls', label: 'MLS', sport: 'soccer', league: 'usa.1' },
+		{ id: 'wnba', label: 'WNBA', sport: 'basketball', league: 'wnba' }
 	];
 	/** Leagues merged into "All" if the Now API is unreachable. */
 	const ALL_FALLBACK = ['nfl', 'nba', 'mlb', 'nhl'];
@@ -102,38 +102,38 @@
 
 <svelte:head><title>News · ESPN Data Dashboard</title></svelte:head>
 
-<div class="container mx-auto px-4 py-6 max-w-7xl">
+<div class="max-w-[1200px] mx-auto px-6 md:px-8 pt-12 pb-24">
 	<div class="mb-5">
-		<h1 class="text-3xl font-bold text-white">📰 News Feed</h1>
-		<p class="text-gray-400 text-sm">Latest ESPN headlines. Articles open on ESPN.com.</p>
+		<h1 class="text-[44px] leading-tight">News</h1>
+		<p class="text-muted text-sm">Latest ESPN headlines. Articles open on ESPN.com.</p>
 	</div>
 
-	<div class="flex gap-2 overflow-x-auto pb-1 mb-6 sticky top-16 z-10 bg-espn-darker/90 backdrop-blur py-2">
+	<div class="sticky top-16 z-10 bg-paper/90 backdrop-blur py-3 mb-6"><div class="segmented w-fit max-w-full">
 		{#each FEEDS as f}
 			<button class="chip {feedId === f.id ? 'chip-active' : ''}" onclick={() => (feedId = f.id)}>{f.label}</button>
 		{/each}
-	</div>
+	</div></div>
 
 	<StateBox loading={loading && !items.length} error={items.length ? null : error} empty={!loading && !error && !items.length} emptyText="No articles in this feed." onretry={() => reloadKey++} />
 
 	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 		{#each items as n, i (n.id + i)}
-			<a href={n.link} target="_blank" rel="noopener" class="panel overflow-hidden flex flex-col hover:border-espn-red/50 transition-colors group">
+			<a href={n.link} target="_blank" rel="noopener" class="panel overflow-hidden flex flex-col hover:border-ink/40 transition-colors group">
 				{#if n.image}
-					<img src={n.image} alt="" class="aspect-video object-cover w-full bg-gray-900" loading="lazy" />
+					<img src={n.image} alt="" class="aspect-video object-cover w-full bg-line-soft" loading="lazy" />
 				{:else}
-					<div class="aspect-video bg-gradient-to-br from-espn-red/30 to-espn-dark grid place-items-center text-4xl">📰</div>
+					<div class="aspect-video bg-line-soft grid place-items-center font-serif text-xl text-muted">ESPN</div>
 				{/if}
 				<div class="p-4 flex flex-col gap-2 flex-1">
 					<div class="flex flex-wrap gap-1">
 						{#each n.tags.length ? n.tags : [feed.id === 'all' ? 'ESPN' : feed.label.replace(/^\S+\s/, '')] as t}
-							<span class="badge badge-sm bg-espn-red/20 text-espn-red border-0">{t}</span>
+							<span class="badge badge-sm bg-line-soft text-accent border-0">{t}</span>
 						{/each}
-						{#if n.premium}<span class="badge badge-sm badge-warning">ESPN+</span>{/if}
+						{#if n.premium}<span class="badge badge-sm bg-line-soft border-0 text-ink">ESPN+</span>{/if}
 					</div>
-					<h2 class="font-semibold leading-snug group-hover:text-espn-red transition-colors">{n.headline}</h2>
-					{#if n.description}<p class="text-sm text-gray-400 line-clamp-3">{n.description}</p>{/if}
-					<p class="text-xs text-gray-500 mt-auto" title={formatDateTime(n.published)}>{timeAgo(n.published)}</p>
+					<h2 class="font-semibold leading-snug group-hover:text-accent transition-colors">{n.headline}</h2>
+					{#if n.description}<p class="text-sm text-muted line-clamp-3">{n.description}</p>{/if}
+					<p class="text-xs text-muted mt-auto" title={formatDateTime(n.published)}>{timeAgo(n.published)}</p>
 				</div>
 			</a>
 		{/each}
@@ -141,11 +141,11 @@
 
 	<div bind:this={sentinel} class="py-8 text-center">
 		{#if loading && items.length}
-			<span class="loading loading-dots text-espn-red"></span>
+			<span class="loading loading-dots text-accent"></span>
 		{:else if !exhausted && items.length}
-			<button class="btn btn-sm btn-outline" onclick={() => (limit = Math.min(limit + PAGE, MAX))}>Load more</button>
+			<button class="btn-line" onclick={() => (limit = Math.min(limit + PAGE, MAX))}>Load more</button>
 		{:else if items.length}
-			<p class="text-xs text-gray-600">That's everything for now.</p>
+			<p class="text-xs text-muted">That's everything for now.</p>
 		{/if}
 	</div>
 </div>

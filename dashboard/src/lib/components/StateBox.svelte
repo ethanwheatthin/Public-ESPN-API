@@ -9,13 +9,13 @@
 </script>
 
 {#if loading}
-	<div class="panel py-12 text-center"><span class="loading loading-spinner text-espn-red"></span></div>
+	<div class="panel py-14 text-center"><span class="loading loading-spinner loading-sm text-muted"></span></div>
 {:else if error}
-	<div class="panel border-red-900 bg-red-950/30 py-10 text-center">
-		<p class="text-red-400 mb-2">Request failed</p>
-		<code class="text-xs text-gray-400 break-all">{error}</code>
-		{#if onretry}<div class="mt-4"><button class="btn btn-sm btn-outline" onclick={onretry}>Retry</button></div>{/if}
+	<div class="panel py-12 px-6 text-center">
+		<p class="font-medium mb-1">Couldn't load this from ESPN</p>
+		<code class="font-mono text-xs text-muted break-all">{error}</code>
+		{#if onretry}<div class="mt-5"><button class="btn-line" onclick={onretry}>Try again</button></div>{/if}
 	</div>
 {:else if empty}
-	<div class="panel py-12 text-center text-gray-500">{emptyText}</div>
+	<div class="panel py-14 text-center text-muted text-sm">{emptyText}</div>
 {/if}

@@ -726,6 +726,8 @@ npm run dev      # http://localhost:5173
 npm run build    # static site → dashboard/build/
 ```
 
+**Deploy to Cloudflare:** root directory `dashboard`, build command `npm ci && npm run build`, deploy command `npx wrangler deploy`. Details in [`dashboard/README.md`](dashboard/README.md#deploy-to-cloudflare).
+
 See [`dashboard/README.md`](dashboard/README.md) for structure and details.
 
 ## Notable Specialized Endpoints
