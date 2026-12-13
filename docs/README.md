@@ -22,7 +22,7 @@ Each file covers leagues & competitions, API endpoints, Site API resources, and 
 | [_global.md](sports/_global.md) | All Sports | Selected global routes; full current inventory is in core-endpoints.md |
 | [football.md](sports/football.md) | 🏈 Football | NFL, NCAAF, CFL, UFL, XFL |
 | [basketball.md](sports/basketball.md) | 🏀 Basketball | NBA, WNBA, NCAAM, NCAAW, NBL, FIBA |
-| [soccer.md](sports/soccer.md) | ⚽ Soccer | EPL, La Liga, Bundesliga, MLS, UCL, 218 Core-listed leagues (2026-09-30) |
+| [soccer.md](sports/soccer.md) | ⚽ Soccer | EPL, La Liga, Bundesliga, MLS, UCL, 220 Core-listed leagues (2026-12-13) |
 | [baseball.md](sports/baseball.md) | ⚾ Baseball | MLB, NCAAB, WBC, Caribbean/Winter Leagues |
 | [hockey.md](sports/hockey.md) | 🏒 Hockey | NHL, NCAAH, Olympics |
 | [golf.md](sports/golf.md) | ⛳ Golf | PGA TOUR, LPGA, LIV, DP World Tour, TGL |
@@ -43,6 +43,7 @@ Each file covers leagues & competitions, API endpoints, Site API resources, and 
 |------|-------------|
 | [core-endpoints.md](core-endpoints.md) | Complete fetched Core v2/v3 WADL route catalog |
 | [audit-2026-09-30.md](audit-2026-09-30.md) | Verified findings, fixes, and limitations |
+| [audit-2026-12-13.md](audit-2026-12-13.md) | Probe refresh: new v3 QBR route, 4 new leagues, no regressions |
 | [data/leagues.json](data/leagues.json) | Paginated league discovery snapshot |
 | [data/live-probes.json](data/live-probes.json) | Dated HTTP status and response-shape checks |
 | [response_schemas.md](response_schemas.md) | Example JSON responses for scoreboard, teams, roster, injuries, game summary, athlete, odds, standings, Now API |

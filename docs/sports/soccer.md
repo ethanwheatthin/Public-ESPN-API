@@ -192,6 +192,7 @@
 | --- | --- |
 | `mex.1` | Mexican Liga BBVA MX |
 | `mex.2` | Mexican Liga de Expansion MX |
+| `mex.w.1` | Mexican Liga BBVA MX Femenil (Liga MX Femenil) |
 | `mex.campeon` | Mexican Campeon de Campeones |
 | `mex.supercopa` | Mexican Supercopa MX |
 
@@ -244,6 +245,7 @@
 | `jpn.1` | Japanese J.League |
 | `chn.1` | Chinese Super League |
 | `ind.1` | Indian Super League |
+| `ind.2` | Indian Football League |
 | `tha.1` | Thai League 1 |
 | `mys.1` | Malaysian Super League |
 | `idn.1` | Indonesian Super League |

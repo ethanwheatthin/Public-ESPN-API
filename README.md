@@ -37,8 +37,8 @@
 
 ESPN provides undocumented APIs that power their website and mobile apps. These endpoints return JSON data for scores, teams, players, statistics, and more across all major sports.
 
-**Coverage:** 17 configured sports · 356 Core-discovered league references · 412 v2 routes · 97 v3 routes
-*(Refreshed 2026-09-30; WADL-advertised routes are not all live-verified. Mapped from the ESPN WADL at `sports.core.api.espn.com/v2/application.wadl` and `sports.core.api.espn.com/v3/application.wadl`)*
+**Coverage:** 17 configured sports · 360 Core-discovered league references · 412 v2 routes · 98 v3 routes
+*(Refreshed 2026-12-13; WADL-advertised routes are not all live-verified. Mapped from the ESPN WADL at `sports.core.api.espn.com/v2/application.wadl` and `sports.core.api.espn.com/v3/application.wadl`)*
 
 See the [complete Core catalog](docs/core-endpoints.md), [live probe results](docs/data/live-probes.json), [league snapshot](docs/data/leagues.json), and [audit findings](docs/audit-2026-09-30.md).
 
@@ -99,14 +99,14 @@ Each sport has its own detailed endpoint reference document:
 | 🏏 Cricket | `cricket` | 0 | [docs/sports/cricket.md](docs/sports/cricket.md) |
 | 🏑 Field Hockey | `field-hockey` | 1 | [docs/sports/field_hockey.md](docs/sports/field_hockey.md) |
 | 🏈 Football | `football` | 5 | [docs/sports/football.md](docs/sports/football.md) |
-| ⛳ Golf | `golf` | 9 | [docs/sports/golf.md](docs/sports/golf.md) |
-| 🏒 Hockey | `hockey` | 6 | [docs/sports/hockey.md](docs/sports/hockey.md) |
+| ⛳ Golf | `golf` | 10 | [docs/sports/golf.md](docs/sports/golf.md) |
+| 🏒 Hockey | `hockey` | 7 | [docs/sports/hockey.md](docs/sports/hockey.md) |
 | 🥍 Lacrosse | `lacrosse` | 4 | [docs/sports/lacrosse.md](docs/sports/lacrosse.md) |
 | 🥊 MMA | `mma` | 48 | [docs/sports/mma.md](docs/sports/mma.md) |
 | 🏎️ Racing | `racing` | 5 | [docs/sports/racing.md](docs/sports/racing.md) |
 | 🏉 Rugby | `rugby` | 25 | [docs/sports/rugby.md](docs/sports/rugby.md) |
 | 🏉 Rugby League | `rugby-league` | 1 | [docs/sports/rugby_league.md](docs/sports/rugby_league.md) |
-| ⚽ Soccer | `soccer` | 218 | [docs/sports/soccer.md](docs/sports/soccer.md) |
+| ⚽ Soccer | `soccer` | 220 | [docs/sports/soccer.md](docs/sports/soccer.md) |
 | 🎾 Tennis | `tennis` | 2 | [docs/sports/tennis.md](docs/sports/tennis.md) |
 | 🏐 Volleyball | `volleyball` | 2 | [docs/sports/volleyball.md](docs/sports/volleyball.md) |
 | 🤽 Water Polo | `water-polo` | 2 | [docs/sports/water_polo.md](docs/sports/water_polo.md) |
@@ -769,4 +769,4 @@ MIT License — See LICENSE file
 
 ---
 
-*Last audited: September 30, 2026 · 412 v2 + 97 v3 WADL routes · see dated snapshots for discovery counts and limitations*
+*Last audited: December 13, 2026 · 412 v2 + 98 v3 WADL routes · see dated snapshots for discovery counts and limitations*

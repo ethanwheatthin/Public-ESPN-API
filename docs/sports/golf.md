@@ -20,6 +20,7 @@
 | `KORN FERRY` | Korn Ferry Tour | `ntw` | `https://sports.core.api.espn.com/v2/sports/golf/leagues/ntw` |
 | `PGA` | PGA TOUR | `pga` | `https://sports.core.api.espn.com/v2/sports/golf/leagues/pga` |
 | `TGL` | TGL | `tgl` | `https://sports.core.api.espn.com/v2/sports/golf/leagues/tgl` |
+| `WTGL` | WTGL | `wtgl` | `https://sports.core.api.espn.com/v2/sports/golf/leagues/wtgl` |
 | `OLYW` | Olympic Golf - Women | `womens-olympics-golf` | `https://sports.core.api.espn.com/v2/sports/golf/leagues/womens-olympics-golf` |
 
 ---
