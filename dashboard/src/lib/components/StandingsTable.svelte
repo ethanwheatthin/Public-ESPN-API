@@ -45,19 +45,19 @@
 </script>
 
 <div class="panel overflow-hidden">
-	<h3 class="px-4 py-3 font-semibold text-espn-red border-b border-gray-800">{group.name}</h3>
+	<h3 class="px-5 py-3.5 font-semibold border-b border-line">{group.name}</h3>
 	<div class="overflow-x-auto">
 		<table class="table table-sm">
 			<thead>
-				<tr class="text-gray-500">
+				<tr class="text-muted">
 					<th class="w-8">#</th>
 					<th>Team</th>
 					{#each columns as k}
-						<th class="text-right cursor-pointer select-none hover:text-espn-red" onclick={() => sortBy(k)}>
+						<th class="text-right cursor-pointer select-none hover:text-accent" onclick={() => sortBy(k)}>
 							{label(k)}{sortKey === k ? (sortDesc ? ' ▾' : ' ▴') : ''}
 						</th>
 					{/each}
-					<th class="min-w-28 cursor-pointer select-none hover:text-espn-red" onclick={() => sortBy('__pct')}>
+					<th class="min-w-28 cursor-pointer select-none hover:text-accent" onclick={() => sortBy('__pct')}>
 						Win %{sortKey === '__pct' ? (sortDesc ? ' ▾' : ' ▴') : ''}
 					</th>
 				</tr>
@@ -67,12 +67,12 @@
 					{@const pct = winPct(row)}
 					{@const playoff = isPlayoff(row, i)}
 					<tr
-						class="hover:bg-white/5 {ontoggle ? 'cursor-pointer' : ''} {selected.includes(row.teamId) ? 'bg-espn-red/10' : ''}"
+						class="hover:bg-paper {ontoggle ? 'cursor-pointer' : ''} {selected.includes(row.teamId) ? 'bg-line-soft' : ''}"
 						onclick={() => ontoggle?.(row)}
 					>
-						<td class="text-gray-500 tabular-nums">
+						<td class="text-muted tabular-nums">
 							<div class="flex items-center gap-1.5">
-								<span class="w-1 h-4 rounded {playoff ? 'bg-green-500' : 'bg-transparent'}"></span>{i + 1}
+								<span class="w-1 h-4 rounded {playoff ? 'bg-accent' : 'bg-transparent'}"></span>{i + 1}
 							</div>
 						</td>
 						<td>
@@ -80,18 +80,18 @@
 								<TeamLogo src={row.logo} alt={row.abbrev} size={20} />
 								<span class="whitespace-nowrap">{row.name}</span>
 								{#if row.note?.description}
-									<span class="text-[10px] text-gray-500 hidden md:inline truncate max-w-32" title={row.note.description}>· {row.note.description}</span>
+									<span class="text-[10px] text-muted hidden md:inline truncate max-w-32" title={row.note.description}>· {row.note.description}</span>
 								{/if}
 							</div>
 						</td>
 						{#each columns as k}
-							<td class="text-right tabular-nums text-gray-300">{row.stats[k]?.display ?? ''}</td>
+							<td class="text-right tabular-nums text-ink">{row.stats[k]?.display ?? ''}</td>
 						{/each}
 						<td>
 							{#if pct != null}
 								<div class="flex items-center gap-2">
-									<div class="stat-bar flex-1"><div class="stat-bar-fill {pct >= 0.5 ? 'bg-espn-red' : 'bg-gray-500'}" style="width:{pct * 100}%"></div></div>
-									<span class="text-xs tabular-nums text-gray-400 w-10 text-right">{(pct * 100).toFixed(1)}</span>
+									<div class="stat-bar flex-1"><div class="stat-bar-fill {pct >= 0.5 ? 'bg-accent' : 'bg-muted/40'}" style="width:{pct * 100}%"></div></div>
+									<span class="text-xs tabular-nums text-muted w-10 text-right">{(pct * 100).toFixed(1)}</span>
 								</div>
 							{/if}
 						</td>

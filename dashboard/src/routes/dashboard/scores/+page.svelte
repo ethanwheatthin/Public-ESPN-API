@@ -82,11 +82,11 @@
 
 <svelte:head><title>Live Scores · ESPN Data Dashboard</title></svelte:head>
 
-<div class="container mx-auto px-4 py-6 max-w-7xl">
+<div class="max-w-[1200px] mx-auto px-6 md:px-8 pt-12 pb-24">
 	<div class="flex flex-wrap items-end justify-between gap-4 mb-5">
 		<div>
-			<h1 class="text-3xl font-bold text-white">🏟️ Live Scoreboard</h1>
-			<p class="text-gray-400 text-sm">
+			<h1 class="text-[44px] leading-tight">Scores</h1>
+			<p class="text-muted text-sm">
 				{leagueName(league)} ·
 				{#if isToday}auto-refresh every {REFRESH_MS / 1000}s{:else}historical date{/if}
 				{#if updatedAt}· updated {updatedAt.toLocaleTimeString()}{/if}
@@ -96,15 +96,15 @@
 			<button class="btn btn-sm btn-ghost" onclick={() => shiftDay(-1)} aria-label="Previous day">‹</button>
 			<input type="date" class="field w-auto!" bind:value={date} aria-label="Date" />
 			<button class="btn btn-sm btn-ghost" onclick={() => shiftDay(1)} aria-label="Next day">›</button>
-			{#if !isToday}<button class="btn btn-sm btn-outline" onclick={() => (date = localToday())}>Today</button>{/if}
+			{#if !isToday}<button class="btn-line" onclick={() => (date = localToday())}>Today</button>{/if}
 		</div>
 	</div>
 
 	<div class="mb-4"><LeaguePicker bind:sport bind:league sports={SPORTS} /></div>
 
-	<div class="flex gap-2 mb-5">
+	<div class="segmented w-fit mb-6">
 		{#each [['all', 'All'], ['in', 'Live'], ['post', 'Final'], ['pre', 'Upcoming']] as [k, label]}
-			<button class="chip text-xs! {filter === k ? 'chip-active' : ''}" onclick={() => (filter = k as typeof filter)}>
+			<button class="chip {filter === k ? 'chip-active' : ''}" onclick={() => (filter = k as typeof filter)}>
 				{label} <span class="opacity-60">{counts[k as keyof typeof counts]}</span>
 			</button>
 		{/each}
@@ -130,15 +130,15 @@
 				<div class="panel p-4">
 					<h2 class="font-semibold mb-1">Momentum</h2>
 					{#if selected && (selected.home.linescores.length || selected.away.linescores.length)}
-						<p class="text-xs text-gray-500 mb-2">{selected.shortName} · cumulative score by period</p>
+						<p class="text-xs text-muted mb-2">{selected.shortName} · cumulative score by period</p>
 						<Chart option={momentumChart(selected, PERIOD[sport] ?? 'P')} height={260} />
 						{#if selected.link}
-							<a href={selected.link} target="_blank" rel="noopener" class="text-xs text-espn-red hover:underline">Game page on ESPN ↗</a>
+							<a href={selected.link} target="_blank" rel="noopener" class="text-xs text-accent hover:underline">Game page on ESPN ↗</a>
 						{/if}
 					{:else if selected}
-						<p class="text-sm text-gray-500 py-6 text-center">No period scores yet for {selected.shortName}.</p>
+						<p class="text-sm text-muted py-6 text-center">No period scores yet for {selected.shortName}.</p>
 					{:else}
-						<p class="text-sm text-gray-500 py-6 text-center">Click a game to see its scoring timeline.</p>
+						<p class="text-sm text-muted py-6 text-center">Click a game to see its scoring timeline.</p>
 					{/if}
 				</div>
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { SPORT_INFO, SPORTS, SPORTS_LEAGUES, SUGGESTED_QUERIES, endpointsFor, type SuggestedQuery } from '$lib/api/endpoints';
+	import { SPORT_INFO, SPORTS, SPORTS_LEAGUES, SUGGESTED_QUERIES, endpointsFor, leagueName, type SuggestedQuery } from '$lib/api/endpoints';
 	import { buildUrl, fetchESPN, timeAgo } from '$lib/api/espnClient';
 	import { detectPreviews, parseByAthlete, parseNews, parseScoreboard, parseStandings, parseTeams } from '$lib/api/sportsData';
 	import { scoreboardBars, scoreboardBarsHeight } from '$lib/charts/scoreboardChart';
@@ -117,16 +117,16 @@
 
 <svelte:head><title>Live Explorer · ESPN Data Dashboard</title></svelte:head>
 
-<div class="container mx-auto px-4 py-6 max-w-7xl">
+<div class="max-w-[1200px] mx-auto px-6 md:px-8 pt-12 pb-24">
 	<div class="mb-6">
-		<h1 class="text-3xl font-bold text-white mb-1">🔍 Live API Explorer</h1>
-		<p class="text-gray-400">Pick a sport, league and endpoint. Requests go straight from your browser to ESPN.</p>
+		<h1 class="text-[44px] leading-tight mb-1">API Explorer</h1>
+		<p class="text-muted">Pick a sport, league and endpoint. Requests go straight from your browser to ESPN.</p>
 	</div>
 
-	<div class="mb-5 flex gap-2 overflow-x-auto pb-1">
+	<div class="mb-8 segmented w-fit max-w-full">
 		{#each SPORTS as s}
 			<button class="chip {sport === s ? 'chip-active' : ''}" onclick={() => pickSport(s)}>
-				{SPORT_INFO[s]?.icon} {SPORT_INFO[s]?.name ?? s}
+				{SPORT_INFO[s]?.name ?? s}
 			</button>
 		{/each}
 	</div>
@@ -135,24 +135,25 @@
 		<!-- Controls -->
 		<aside class="flex flex-col gap-4">
 			<div>
-				<label for="league" class="text-xs text-gray-500 mb-1 block">League ({leagues.length})</label>
-				<select id="league" class="select select-sm bg-espn-dark/80 border-gray-700 w-full" bind:value={league}>
+				<label for="league" class="text-xs text-muted mb-1 block">League ({leagues.length})</label>
+				<select id="league" class="select select-sm bg-surface border-line w-full" bind:value={league}>
 					{#each leagues as l}<option value={l.slug}>{l.name}</option>{/each}
 				</select>
 			</div>
 
 			<div>
-				<p class="text-xs text-gray-500 mb-1">Endpoint</p>
-				<div class="flex flex-col gap-1">
+				<p class="text-xs text-muted mb-1">Endpoint</p>
+				<div class="flex flex-col gap-0.5">
 					{#each endpoints as e}
 						<button
-							class="text-left px-3 py-2 rounded-lg border text-sm transition-colors {endpoint?.id === e.id
-								? 'border-espn-red bg-espn-red/10 text-white'
-								: 'border-gray-800 text-gray-300 hover:border-gray-600'}"
+							class="text-left px-3 py-2 rounded-lg text-sm transition-colors {endpoint?.id === e.id
+								? 'bg-line-soft text-ink font-medium'
+								: 'text-muted hover:text-ink hover:bg-line-soft/60'}"
+							title={e.description}
+							aria-current={endpoint?.id === e.id ? 'true' : undefined}
 							onclick={() => pickEndpoint(e.id)}
 						>
-							<span class="font-medium">{e.label}</span>
-							<span class="block text-xs text-gray-500">{e.description}</span>
+							{e.label}
 						</button>
 					{/each}
 				</div>
@@ -161,12 +162,12 @@
 			{#if endpoint?.params.length}
 				<div>
 					<div class="flex justify-between items-center mb-1">
-						<p class="text-xs text-gray-500">Parameters</p>
-						<button class="btn btn-xs btn-ghost text-gray-500" onclick={() => (params = {})}>Clear</button>
+						<p class="text-xs text-muted">Parameters</p>
+						<button class="btn btn-xs btn-ghost text-muted text-muted" onclick={() => (params = {})}>Clear</button>
 					</div>
 					<div class="grid grid-cols-2 gap-2">
 						{#each endpoint.params as p (p.name)}
-							<label class="text-xs text-gray-400">
+							<label class="text-xs text-muted">
 								{p.name}{p.required ? ' *' : ''}
 								<input
 									class="field mt-1"
@@ -182,18 +183,18 @@
 				</div>
 			{/if}
 
-			<button class="btn btn-primary bg-espn-red border-espn-red" disabled={loading || !!missingRequired.length} onclick={run}>
+			<button class="btn-ink btn-md!" disabled={loading || !!missingRequired.length} onclick={run}>
 				{loading ? 'Loading…' : 'Send request'}
 			</button>
 			{#if missingRequired.length}
-				<p class="text-xs text-amber-400 -mt-2">Required: {missingRequired.map((p) => p.name).join(', ')}</p>
+				<p class="text-xs text-live -mt-2">Required: {missingRequired.map((p) => p.name).join(', ')}</p>
 			{/if}
 
 			<div>
-				<p class="text-xs text-gray-500 mb-1">Try these</p>
-				<div class="flex flex-wrap gap-2">
+				<p class="text-xs text-muted mb-1">Try these</p>
+				<div class="flex flex-col items-start gap-2">
 					{#each SUGGESTED_QUERIES as q}
-						<button class="chip text-xs!" onclick={() => loadSuggested(q)}>{q.label}</button>
+						<button class="text-sm text-accent hover:underline text-left" onclick={() => loadSuggested(q)}>{q.label}</button>
 					{/each}
 				</div>
 			</div>
@@ -201,37 +202,43 @@
 
 		<!-- Response -->
 		<section class="min-w-0 flex flex-col gap-3">
-			<div class="panel p-3 flex items-center gap-2">
-				<span class="badge badge-sm bg-green-900 text-green-300 border-0">GET</span>
-				<code class="text-xs text-green-400 break-all flex-1">{requestUrl}</code>
-				<button class="btn btn-xs btn-ghost" onclick={copyUrl} title="Copy URL">Copy</button>
-				<a class="btn btn-xs btn-ghost" href={requestUrl} target="_blank" rel="noopener">Open ↗</a>
+			{#if endpoint}
+				<div>
+					<h2 class="display text-2xl">{leagueName(league)} {endpoint.label.toLowerCase()}</h2>
+					<p class="text-sm text-muted">{endpoint.description}</p>
+				</div>
+			{/if}
+			<div class="panel py-1.5 pr-1.5 pl-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+				<span class="font-mono text-xs font-medium text-accent">GET</span>
+				<code class="font-mono text-[13px] text-ink break-all flex-1 basis-[calc(100%-3rem)] sm:basis-0 py-1.5">{requestUrl}</code>
+				<button class="btn-line" onclick={copyUrl} title="Copy URL">Copy</button>
+				<a class="btn-line" href={requestUrl} target="_blank" rel="noopener">Open ↗</a>
 			</div>
 
 			{#if error}
-				<div class="panel border-red-900 bg-red-950/30 p-6 text-center">
-					<p class="text-red-400 mb-1">Request failed</p>
-					<code class="text-xs text-gray-400 break-all">{error}</code>
+				<div class="panel border-live/30 bg-surface p-6 text-center">
+					<p class="text-live mb-1">Request failed</p>
+					<code class="text-xs text-muted break-all">{error}</code>
 				</div>
 			{:else if data != null}
 				<div class="panel">
-					<div class="flex items-center gap-1 border-b border-gray-800 px-2 overflow-x-auto">
+					<div class="flex items-center gap-1 border-b border-line px-2 overflow-x-auto">
 						{#each ['json', ...previews] as v}
 							<button
-								class="px-3 py-2 text-sm border-b-2 -mb-px whitespace-nowrap {view === v ? 'border-espn-red text-espn-red' : 'border-transparent text-gray-500 hover:text-gray-300'}"
+								class="px-3 py-2 text-sm border-b-2 -mb-px whitespace-nowrap {view === v ? 'border-ink text-accent' : 'border-transparent text-muted hover:text-ink'}"
 								onclick={() => (view = v as View)}
 							>
-								{v === 'json' ? 'JSON' : `📊 ${VIEW_LABEL[v as View]}`}
+								{v === 'json' ? 'JSON' : VIEW_LABEL[v as View]}
 							</button>
 						{/each}
-						<span class="ml-auto text-xs text-gray-500 whitespace-nowrap px-2">{status} · {elapsed} ms</span>
+						<span class="ml-auto text-xs text-muted whitespace-nowrap px-2">{status} · {elapsed} ms</span>
 					</div>
 
 					<div class="p-3 {loading ? 'opacity-50' : ''}">
 						{#if view === 'json' && json}
 							<!-- eslint-disable-next-line svelte/no-at-html-tags -- escaped in highlightJson -->
-							<pre class="bg-black/40 p-3 rounded text-xs overflow-auto max-h-[70vh]">{@html json.html}</pre>
-							{#if json.truncated}<p class="text-xs text-amber-400 mt-2">Response truncated for display — use “Open ↗” for the full body.</p>{/if}
+							<pre class="bg-code border border-line-soft p-3 rounded text-xs overflow-auto max-h-[70vh]">{@html json.html}</pre>
+							{#if json.truncated}<p class="text-xs text-live mt-2">Response truncated for display — use “Open ↗” for the full body.</p>{/if}
 						{:else if view === 'scoreboard'}
 							{#if games.some((g) => g.state !== 'pre')}
 								<Chart option={scoreboardBars(games)} height={scoreboardBarsHeight(games)} />
@@ -247,23 +254,23 @@
 								{/each}
 							</div>
 						{:else if view === 'leaders' && board && leaderStatDef}
-							<select class="select select-sm bg-espn-dark/80 border-gray-700 mb-3" bind:value={leaderStat}>
+							<select class="select select-sm bg-surface border-line mb-3" bind:value={leaderStat}>
 								{#each board.stats as s}<option value={s.key}>{s.displayName} ({s.category})</option>{/each}
 							</select>
 							<Chart option={leaderBars(board.athletes, leaderStatDef)} height={520} />
 						{:else if view === 'news'}
-							<ul class="divide-y divide-gray-800">
+							<ul class="divide-y divide-line">
 								{#each news as n (n.id)}
 									<li class="py-2">
-										<a href={n.link} target="_blank" rel="noopener" class="hover:text-espn-red font-medium">{n.headline}</a>
-										<p class="text-xs text-gray-500">{timeAgo(n.published)}</p>
+										<a href={n.link} target="_blank" rel="noopener" class="hover:text-accent font-medium">{n.headline}</a>
+										<p class="text-xs text-muted">{timeAgo(n.published)}</p>
 									</li>
 								{/each}
 							</ul>
 						{:else if view === 'teams'}
 							<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
 								{#each teams as t (t.id)}
-									<div class="flex items-center gap-2 p-2 rounded bg-black/20">
+									<div class="flex items-center gap-2 p-2 rounded bg-paper">
 										<TeamLogo src={t.logo} alt={t.abbrev} size={28} />
 										<span class="text-sm truncate">{t.name}</span>
 									</div>
@@ -273,7 +280,7 @@
 					</div>
 				</div>
 			{:else if loading}
-				<div class="panel py-16 text-center"><span class="loading loading-spinner text-espn-red"></span></div>
+				<div class="panel py-16 text-center"><span class="loading loading-spinner text-accent"></span></div>
 			{/if}
 		</section>
 	</div>

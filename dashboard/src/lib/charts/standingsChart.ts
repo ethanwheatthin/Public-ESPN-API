@@ -1,5 +1,5 @@
 import { winPct, type StandingRow, type StandingsGroup } from '$lib/api/sportsData';
-import { AXIS, PALETTE, TOOLTIP, type ChartOption } from './echarts';
+import { AXIS, INK, LEGEND, LINE, MUTED, PALETTE, TOOLTIP, type ChartOption } from './echarts';
 
 /** Win % per team for one group, sorted descending. */
 export function winPctBars(group: StandingsGroup): ChartOption {
@@ -10,8 +10,8 @@ export function winPctBars(group: StandingsGroup): ChartOption {
 	return {
 		tooltip: { ...TOOLTIP, trigger: 'axis', valueFormatter: (v: unknown) => `${(Number(v) * 100).toFixed(1)}%` },
 		grid: { left: 50, right: 20, top: 20, bottom: 30 },
-		xAxis: { type: 'category', data: rows.map((x) => x.r.abbrev || x.r.name), ...AXIS, axisLabel: { color: '#9ca3af', rotate: rows.length > 10 ? 45 : 0 } },
-		yAxis: { type: 'value', max: 1, ...AXIS, axisLabel: { color: '#9ca3af', formatter: (v: number) => `${Math.round(v * 100)}%` } },
+		xAxis: { type: 'category', data: rows.map((x) => x.r.abbrev || x.r.name), ...AXIS, axisLabel: { color: MUTED, rotate: rows.length > 10 ? 45 : 0 } },
+		yAxis: { type: 'value', max: 1, ...AXIS, axisLabel: { color: MUTED, formatter: (v: number) => `${Math.round(v * 100)}%` } },
 		series: [{ type: 'bar', data: rows.map((x) => x.p), itemStyle: { color: PALETTE[0], borderRadius: [4, 4, 0, 0] } }]
 	};
 }
@@ -25,13 +25,13 @@ export function teamRadar(teams: StandingRow[], allRows: StandingRow[], keys: st
 	const max = (k: string) => Math.max(...allRows.map((r) => Math.abs(r.stats[k]?.value ?? 0)), 1);
 	return {
 		tooltip: { ...TOOLTIP },
-		legend: { data: teams.map((t) => t.name), textStyle: { color: '#9ca3af' }, bottom: 0 },
+		legend: { ...LEGEND, data: teams.map((t) => t.name), bottom: 0 },
 		radar: {
 			indicator: usable.map((k) => ({ name: teams[0].stats[k].label, max: max(k) })),
-			axisName: { color: '#9ca3af' },
-			splitLine: { lineStyle: { color: '#374151' } },
+			axisName: { color: MUTED },
+			splitLine: { lineStyle: { color: LINE } },
 			splitArea: { show: false },
-			axisLine: { lineStyle: { color: '#374151' } }
+			axisLine: { lineStyle: { color: LINE } }
 		},
 		series: [
 			{

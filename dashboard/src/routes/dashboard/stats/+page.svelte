@@ -103,13 +103,13 @@
 
 <svelte:head><title>Player Stats · ESPN Data Dashboard</title></svelte:head>
 
-<div class="container mx-auto px-4 py-6 max-w-7xl">
+<div class="max-w-[1200px] mx-auto px-6 md:px-8 pt-12 pb-24">
 	<div class="mb-5">
-		<h1 class="text-3xl font-bold text-white">📊 Player Stats Explorer</h1>
-		<p class="text-gray-400 text-sm">Pick a league and stat. Click a player for their breakdown; tick up to {MAX_COMPARE} to compare.</p>
+		<h1 class="text-[44px] leading-tight">Player stats</h1>
+		<p class="text-muted text-sm">Pick a league and stat. Click a player for their breakdown; tick up to {MAX_COMPARE} to compare.</p>
 	</div>
 
-	<div class="flex flex-wrap gap-2 mb-4">
+	<div class="segmented w-fit mb-4">
 		{#each LEAGUES as l, i}
 			<button class="chip {leagueIdx === i ? 'chip-active' : ''}" onclick={() => pickLeague(i)}>{l.label}</button>
 		{/each}
@@ -117,11 +117,11 @@
 
 	<div class="flex flex-wrap gap-2 items-center mb-5">
 		{#if cfg.groups.length > 1}
-			<select class="select select-sm bg-espn-dark/80 border-gray-700 w-auto" bind:value={group} onchange={() => ((statKey = ''), (sortKey = ''))} aria-label="Stat group">
+			<select class="select select-sm bg-surface border-line w-auto" bind:value={group} onchange={() => ((statKey = ''), (sortKey = ''))} aria-label="Stat group">
 				{#each cfg.groups as g}<option value={g.value}>{g.label}</option>{/each}
 			</select>
 		{/if}
-		<select class="select select-sm bg-espn-dark/80 border-gray-700 w-auto max-w-xs" value={stat?.key ?? ''} onchange={(e) => pickStat(e.currentTarget.value)} aria-label="Stat">
+		<select class="select select-sm bg-surface border-line w-auto max-w-xs" value={stat?.key ?? ''} onchange={(e) => pickStat(e.currentTarget.value)} aria-label="Stat">
 			{#each categories as cat}
 				<optgroup label={cat}>
 					{#each board.stats.filter((s) => s.category === cat) as s}<option value={s.key}>{s.displayName}</option>{/each}
@@ -129,7 +129,7 @@
 			{/each}
 		</select>
 		<input class="field w-28!" type="number" placeholder="Season" bind:value={season} aria-label="Season" />
-		<select class="select select-sm bg-espn-dark/80 border-gray-700 w-auto" bind:value={top} aria-label="Top N">
+		<select class="select select-sm bg-surface border-line w-auto" bind:value={top} aria-label="Top N">
 			{#each [10, 20, 30] as n}<option value={n}>Top {n}</option>{/each}
 		</select>
 	</div>
@@ -147,33 +147,33 @@
 				<div class="panel overflow-x-auto">
 					<table class="table table-sm">
 						<thead>
-							<tr class="text-gray-500">
+							<tr class="text-muted">
 								<th class="w-8">Cmp</th>
 								<th>#</th>
 								<th>Player</th>
 								{#each statsInCategory.slice(0, 6) as s}
-									<th class="text-right cursor-pointer hover:text-espn-red {s.key === stat.key ? 'text-espn-red' : ''}" onclick={() => pickStat(s.key)} title={s.displayName}>{s.label}</th>
+									<th class="text-right cursor-pointer hover:text-accent {s.key === stat.key ? 'text-accent' : ''}" onclick={() => pickStat(s.key)} title={s.displayName}>{s.label}</th>
 								{/each}
 							</tr>
 						</thead>
 						<tbody>
 							{#each ranked.slice(0, 50) as a, i (a.id)}
-								<tr class="hover:bg-white/5 cursor-pointer {focusId === a.id ? 'bg-espn-red/10' : ''}" onclick={() => (focusId = a.id)}>
+								<tr class="hover:bg-paper cursor-pointer {focusId === a.id ? 'bg-line-soft' : ''}" onclick={() => (focusId = a.id)}>
 									<td onclick={(e) => e.stopPropagation()}>
 										<input type="checkbox" class="checkbox checkbox-xs" checked={compare.includes(a.id)} onchange={() => toggleCompare(a.id)} aria-label="Compare {a.name}" />
 									</td>
-									<td class="text-gray-500 tabular-nums">{i + 1}</td>
+									<td class="text-muted tabular-nums">{i + 1}</td>
 									<td>
 										<div class="flex items-center gap-2">
 											<TeamLogo src={headshot(a)} alt={a.name} size={28} />
 											<div>
 												<p class="whitespace-nowrap">{a.name}</p>
-												<p class="text-xs text-gray-500">{a.team} {a.position}</p>
+												<p class="text-xs text-muted">{a.team} {a.position}</p>
 											</div>
 										</div>
 									</td>
 									{#each statsInCategory.slice(0, 6) as s}
-										<td class="text-right tabular-nums {s.key === stat.key ? 'text-white font-semibold' : 'text-gray-400'}">{a.stats[s.key]?.display ?? ''}</td>
+										<td class="text-right tabular-nums {s.key === stat.key ? 'text-ink font-semibold' : 'text-muted'}">{a.stats[s.key]?.display ?? ''}</td>
 									{/each}
 								</tr>
 							{/each}
@@ -189,7 +189,7 @@
 							<TeamLogo src={headshot(focus)} alt={focus.name} size={64} />
 							<div>
 								<h2 class="text-lg font-semibold">{focus.name}</h2>
-								<p class="text-sm text-gray-500">{focus.team} · {focus.position}</p>
+								<p class="text-sm text-muted">{focus.team} · {focus.position}</p>
 							</div>
 						</div>
 						{#if cfg.chart === 'radar' && radarStats.length >= 3}
@@ -200,15 +200,15 @@
 						<div class="grid grid-cols-3 gap-2 mt-3">
 							{#each statsInCategory as s}
 								{#if focus.stats[s.key]}
-									<div class="bg-black/20 rounded p-2 text-center">
-										<p class="text-xs text-gray-500" title={s.displayName}>{s.label}</p>
+									<div class="bg-paper rounded p-2 text-center">
+										<p class="text-xs text-muted" title={s.displayName}>{s.label}</p>
 										<p class="font-semibold tabular-nums">{focus.stats[s.key].display}</p>
 									</div>
 								{/if}
 							{/each}
 						</div>
 					{:else}
-						<p class="text-sm text-gray-500 py-8 text-center">Click a player in the table for a full breakdown.</p>
+						<p class="text-sm text-muted py-8 text-center">Click a player in the table for a full breakdown.</p>
 					{/if}
 				</div>
 
@@ -216,13 +216,13 @@
 					<div class="panel p-4">
 						<div class="flex items-center justify-between mb-2">
 							<h2 class="font-semibold">Compare ({stat.category})</h2>
-							<button class="btn btn-xs btn-ghost" onclick={() => (compare = [])}>Clear</button>
+							<button class="btn btn-xs btn-ghost text-muted" onclick={() => (compare = [])}>Clear</button>
 						</div>
 						<Chart option={athleteRadar(compareList, board.athletes, radarStats)} height={320} />
-						<p class="text-xs text-gray-500 mt-1">Each axis is scaled to the leaderboard maximum.</p>
+						<p class="text-xs text-muted mt-1">Each axis is scaled to the leaderboard maximum.</p>
 					</div>
 				{:else if compareList.length === 1}
-					<div class="panel p-4 text-sm text-gray-500 text-center">
+					<div class="panel p-4 text-sm text-muted text-center">
 						<span style="color:{PALETTE[0]}">{compareList[0].name}</span> selected — tick one more to compare.
 					</div>
 				{/if}

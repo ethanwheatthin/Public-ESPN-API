@@ -183,3 +183,4 @@ tmp/
 dashboard/.svelte-kit/
 dashboard/build/
 dashboard/node_modules/
+dashboard/.wrangler/

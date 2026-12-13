@@ -1,0 +1,11 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// Static SvelteKit build served by Cloudflare Workers static assets (no Worker code).
+	"name": "espn-dashboard",
+	"compatibility_date": "2026-12-12",
+	"assets": {
+		"directory": "./build",
+		// Unknown paths (client-side routes) get index.html with a 200.
+		"not_found_handling": "single-page-application"
+	}
+}

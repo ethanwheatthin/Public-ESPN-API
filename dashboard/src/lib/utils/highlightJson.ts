@@ -8,10 +8,10 @@ export function highlightJson(value: unknown, maxChars = 300_000): { html: strin
 	const html = esc(text).replace(
 		/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g,
 		(m) => {
-			let cls = 'text-amber-300'; // number
-			if (m.startsWith('"')) cls = m.endsWith(':') ? 'text-sky-300' : 'text-green-400';
-			else if (m === 'true' || m === 'false') cls = 'text-purple-300';
-			else if (m === 'null') cls = 'text-gray-500';
+			let cls = 'text-[#A35A12]'; // number
+			if (m.startsWith('"')) cls = m.endsWith(':') ? 'text-[#6B4FA0]' : 'text-accent';
+			else if (m === 'true' || m === 'false') cls = 'text-[#A35A12]';
+			else if (m === 'null') cls = 'text-muted';
 			return `<span class="${cls}">${m}</span>`;
 		}
 	);

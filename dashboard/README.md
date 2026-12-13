@@ -2,6 +2,8 @@
 
 Demo site for [Public-ESPN-API](https://github.com/ethanwheatthin/Public-ESPN-API): an API explorer plus four live dashboards, built with SvelteKit 2 (Svelte 5 runes), Tailwind 4 + daisyUI 5, and ECharts.
 
+**Design:** warm paper background (`#F8F7F3`), ink text (`#1A1915`), one field-green accent (`#1E5E46`) and orange (`#C2410C`) reserved for live games. Newsreader for page titles, Inter for UI, JetBrains Mono for URLs and JSON. Tokens live in `src/app.css` (`@theme`).
+
 All data is fetched **live from ESPN in the browser** — no backend, no keys, no caching. ESPN's APIs are unofficial and may change; not affiliated with ESPN.
 
 ## Run
@@ -14,6 +16,34 @@ npm run build     # static output in build/
 ```
 
 Docker (from the repo root): `docker compose up --build dashboard` → http://localhost:8080
+
+Cloudflare: see [Deploy to Cloudflare](#deploy-to-cloudflare).
+
+## Deploy to Cloudflare
+
+The build is a static site, served by Cloudflare Workers static assets (`wrangler.jsonc`). Client-side routes fall back to `index.html` (`not_found_handling: "single-page-application"`), and `static/_headers` caches hashed assets for a year.
+
+**Git-connected build (Cloudflare dashboard → Workers & Pages → Create → Import a repository):**
+
+| Setting | Value |
+|---------|-------|
+| Root directory | `dashboard` |
+| Build command | `npm ci && npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Node version | `22` (from `dashboard/.node-version`) |
+
+No environment variables or secrets are needed.
+
+**From your machine:**
+
+```bash
+cd dashboard
+npx wrangler login     # once
+npm run deploy         # build + wrangler deploy
+npm run cf:dev         # serve the build locally on Cloudflare's runtime
+```
+
+Rename the Worker by changing `name` in `wrangler.jsonc`.
 
 ## Pages
 
