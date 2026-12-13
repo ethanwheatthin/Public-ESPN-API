@@ -4,6 +4,8 @@ Demo site for [Public-ESPN-API](https://github.com/ethanwheatthin/Public-ESPN-AP
 
 **Design:** warm paper background (`#F8F7F3`), ink text (`#1A1915`), one field-green accent (`#1E5E46`) and orange (`#C2410C`) reserved for live games. Newsreader for page titles, Inter for UI, JetBrains Mono for URLs and JSON. Tokens live in `src/app.css` (`@theme`).
 
+**Live site:** https://public-espn-api.portfoliopulse-api.workers.dev/
+
 All data is fetched **live from ESPN in the browser** — no backend, no keys, no caching. ESPN's APIs are unofficial and may change; not affiliated with ESPN.
 
 ## Run
@@ -30,6 +32,12 @@ The build is a static site, served by Cloudflare Workers static assets (`wrangle
 | Root directory | `dashboard` |
 | Build command | `npm ci && npm run build` |
 | Deploy command | `npx wrangler deploy` |
+
+If the root directory is left at the repo root, use this single deploy command instead (Workers Builds ignores the `build` section of `wrangler.jsonc`):
+
+```bash
+cd dashboard && npm ci && npm run build && npx wrangler deploy
+```
 | Node version | `22` (from `dashboard/.node-version`) |
 
 No environment variables or secrets are needed.
@@ -43,7 +51,7 @@ npm run deploy         # build + wrangler deploy
 npm run cf:dev         # serve the build locally on Cloudflare's runtime
 ```
 
-Rename the Worker by changing `name` in `wrangler.jsonc`.
+The production Worker is `public-espn-api`, which serves https://public-espn-api.portfoliopulse-api.workers.dev/. Every push to `main` redeploys it. Rename the Worker by changing `name` in `wrangler.jsonc`, which must match the Worker's name in Cloudflare.
 
 ## Pages
 

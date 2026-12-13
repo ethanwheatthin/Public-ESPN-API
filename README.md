@@ -8,6 +8,9 @@
 
 [![CI](https://github.com/ethanwheatthin/Public-ESPN-API/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ethanwheatthin/Public-ESPN-API/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/ethanwheatthin/Public-ESPN-API/branch/main/graph/badge.svg)](https://codecov.io/gh/ethanwheatthin/Public-ESPN-API)
+[![Live demo](https://img.shields.io/badge/live%20demo-workers.dev-1E5E46)](https://public-espn-api.portfoliopulse-api.workers.dev/)
+
+**Live demo:** [public-espn-api.portfoliopulse-api.workers.dev](https://public-espn-api.portfoliopulse-api.workers.dev/) — try the endpoints in your browser. See [Demo Dashboard](#demo-dashboard).
 
 ## Table of Contents
 
@@ -698,7 +701,9 @@ See [espn_service/README.md](espn_service/README.md) for full service documentat
 
 ## Demo Dashboard
 
-`dashboard/` is a SvelteKit + ECharts demo site built on the endpoints in this document. It calls ESPN directly from the browser — no API key, no backend required, no caching (every view is a live request).
+**Live:** **[https://public-espn-api.portfoliopulse-api.workers.dev/](https://public-espn-api.portfoliopulse-api.workers.dev/)**, deployed from `main` on Cloudflare Workers. This is the only demo deployment published by this project.
+
+`dashboard/` is a SvelteKit + ECharts demo site built on the endpoints in this document. It calls ESPN directly from the browser — no API key, no backend required, no caching (every view is a live request). The site serves only static pages; it does not host, store or proxy ESPN data, so it is not a hosted data service (see [project scope](PROJECT_SCOPE.md)).
 
 | Page | Path | What it shows |
 |------|------|---------------|
