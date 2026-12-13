@@ -28,6 +28,7 @@
 - [Notable Specialized Endpoints](#notable-specialized-endpoints)
 - [Parameters Reference](#parameters-reference)
 - [ESPN Service (Django Implementation)](#espn-service-django-implementation)
+- [Demo Dashboard](#demo-dashboard)
 - [Response Schemas](docs/response_schemas.md)
 - [CHANGELOG](CHANGELOG.md)
 
@@ -694,6 +695,38 @@ curl "http://localhost:8000/api/v1/events/?league=nfl&date=2024-12-15"
 See [espn_service/README.md](espn_service/README.md) for full service documentation.
 
 ---
+
+## Demo Dashboard
+
+`dashboard/` is a SvelteKit + ECharts demo site built on the endpoints in this document. It calls ESPN directly from the browser — no API key, no backend required, no caching (every view is a live request).
+
+| Page | Path | What it shows |
+|------|------|---------------|
+| Live Explorer | `/explorer` | Pick sport → league → endpoint, edit params, view highlighted JSON or a visual preview (scoreboard, standings, leaders, news, teams) |
+| Live Scoreboard | `/dashboard/scores` | Game cards with logos, linescores and status; 30 s auto-refresh for today; per-game momentum chart |
+| Standings | `/dashboard/standings` | Conference/division tables (sortable), win % bars, playoff markers, head-to-head radar for up to 3 teams |
+| Player Stats | `/dashboard/stats` | NBA/WNBA/NFL/MLB/NHL leaderboards from `statistics/byathlete`, player breakdowns, multi-player radar |
+| News Feed | `/news` | Now API feed (falls back to merged league feeds) or per-league news, infinite scroll |
+
+League pickers cover all 17 sports / 360 leagues from [`docs/data/leagues.json`](docs/data/leagues.json) — see [Sports Coverage](#sports-coverage).
+
+**Run with Docker** (serves the static build with Nginx on port 8080; `/api/` proxies to the Django `web` service):
+
+```bash
+docker compose up --build dashboard   # dashboard only → http://localhost:8080
+docker compose up --build             # full stack (Django on :8000, dashboard on :8080)
+```
+
+**Run locally:**
+
+```bash
+cd dashboard
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # static site → dashboard/build/
+```
+
+See [`dashboard/README.md`](dashboard/README.md) for structure and details.
 
 ## Notable Specialized Endpoints
 

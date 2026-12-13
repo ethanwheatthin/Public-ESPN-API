@@ -12,51 +12,51 @@
   {
     "id": "task-3",
     "content": "Create ESPN API client (espnClient.ts)",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "task-4",
     "content": "Create sports data type mappings (endpoints.ts)",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "task-5",
     "content": "Build Explorer page UI",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "task-6",
     "content": "Add visual preview toggle for Explorer responses",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "task-7",
     "content": "Build Live Scoreboard dashboard",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "task-8",
     "content": "Build Standings dashboard",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "task-9",
     "content": "Build Player Stats Explorer dashboard",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "task-10",
     "content": "Build News Feed page",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "task-11",
     "content": "Update docker-compose + Dockerfile for dashboard",
-    "status": "pending"
+    "status": "completed"
   },
   {
     "id": "task-12",
     "content": "Add root README.md section for the Dashboard",
-    "status": "pending"
+    "status": "completed"
   }
 ]

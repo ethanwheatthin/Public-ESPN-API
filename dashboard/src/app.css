@@ -1,52 +1,32 @@
-@import "tailwindcss" base, components, utilities;
+@import 'tailwindcss';
+@plugin 'daisyui' {
+	themes: dark --default;
+}
 
-/* ESPN brand colors */
-[data-theme="espn"],
-:root {
+@theme {
 	--color-espn-red: #d32f2f;
+	--color-espn-accent: #ff5252;
 	--color-espn-dark: #1a1a2e;
 	--color-espn-darker: #0f0f1a;
-	--color-espn-accent: #ff5252;
 }
 
-/* ESPN theme for daisyUI */
-@theme {
-	--color-primary: var(--color-espn-red);
+:root {
+	--color-primary: #d32f2f;
 	--color-primary-content: #ffffff;
-	--color-secondary: #f6c347;
-	--color-secondary-content: #1a1a2e;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-	width: 8px;
-	height: 8px;
-}
-::-webkit-scrollbar-track {
-	background: #1a1a2e;
-}
-::-webkit-scrollbar-thumb {
-	background: #d32f2f44;
-	border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-	background: #d32f2f66;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #1a1a2e; }
+::-webkit-scrollbar-thumb { background: #d32f2f44; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d32f2f66; }
 
 body {
 	@apply bg-espn-darker text-gray-100 font-sans;
 	min-height: 100vh;
 }
 
-/* Chart container */
-.chart-container {
-	width: 100%;
-	height: 400px;
-	position: relative;
-}
-
-.score-card {
-	@apply bg-espn-dark/80 border border-gray-800 rounded-xl overflow-hidden backdrop-blur-sm;
+.panel {
+	@apply bg-espn-dark/60 border border-gray-800 rounded-xl;
 }
 
 .stat-bar {
@@ -56,24 +36,22 @@ body {
 	@apply h-full rounded-full transition-all duration-500;
 }
 
-/* Tab styling for sport selection */
-.sport-tab {
-	@apply tab font-medium text-sm py-3 px-4 border-b-2 border-transparent transition-colors duration-200 hover:text-espn-red;
+.chip {
+	@apply px-3 py-1.5 rounded-full text-sm border border-gray-700 text-gray-300 transition-colors whitespace-nowrap;
 }
-.sport-tab-active {
+.chip:hover {
 	@apply border-espn-red text-espn-red;
 }
-
-/* Explorer param input */
-.param-input {
-	@apply input input-sm bg-espn-dark/60 border-gray-700 focus:border-espn-red w-full max-w-xs;
+.chip-active {
+	@apply bg-espn-red border-espn-red text-white;
+}
+.chip-active:hover {
+	@apply text-white;
 }
 
-.loading-pulse {
-	animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.field {
+	@apply input input-sm bg-espn-dark/60 border-gray-700 w-full;
 }
-
-@keyframes pulse {
-	0%, 100% { opacity: 1; }
-	50% { opacity: 0.5; }
+.field:focus {
+	@apply border-espn-red;
 }

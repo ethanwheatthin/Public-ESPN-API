@@ -1,98 +1,58 @@
-/**
- * ESPN Data Dashboard — a demo site for exploring sports data from ESPN's public API.
- * See: https://github.com/ethanwheatthin/Public-ESPN-API
- */
+# ESPN Data Dashboard
 
-# 🏈 ESPN Data Dashboard
+Demo site for [Public-ESPN-API](https://github.com/ethanwheatthin/Public-ESPN-API): an API explorer plus four live dashboards, built with SvelteKit 2 (Svelte 5 runes), Tailwind 4 + daisyUI 5, and ECharts.
 
-An interactive demo that lets you explore **sports data from ESPN's public API** through both an
-API playground and curated visualization examples.
+All data is fetched **live from ESPN in the browser** — no backend, no keys, no caching. ESPN's APIs are unofficial and may change; not affiliated with ESPN.
 
----
-
-## Quick Start
+## Run
 
 ```bash
-docker-compose up --build
-```
-
-Then visit `http://localhost:8080` in your browser.
-
-### Development mode
-
-```bash
-cd dashboard
 npm install
-npm run dev   # runs at http://localhost:5173
+npm run dev       # http://localhost:5173
+npm run check     # svelte-check / TypeScript
+npm run build     # static output in build/
 ```
 
----
+Docker (from the repo root): `docker compose up --build dashboard` → http://localhost:8080
 
-## What's Inside
+## Pages
 
-| Page | Description |
-|------|-------------|
-| **Home** | Dashboard overview and links to all demos |
-| **Live Explorer** | Swagger-like interface — pick sport, league, endpoint; tweak params; see raw JSON or visual preview |
-| **Scores** | Real-time scoreboard with team logos, scores, period-by-period breakdown |
-| **Standings** | Conference/division standings with visual progress bars and team comparison |
-| **Stats** | Player stats explorer — leaderboard charts, multi-athlete radar comparisons |
-| **News** | Live ESPN news feed filtered by sport |
+| Route | Data source |
+|-------|-------------|
+| `/explorer` | Any endpoint in `src/lib/api/endpoints.ts` (`ENDPOINTS`) |
+| `/dashboard/scores` | `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard?dates=YYYYMMDD` |
+| `/dashboard/standings` | `site.api.espn.com/apis/v2/sports/{sport}/{league}/standings?level=1\|2\|3` (note `/apis/v2/`, not `/apis/site/v2/`) |
+| `/dashboard/stats` | `site.web.api.espn.com/apis/common/v3/sports/{sport}/{league}/statistics/byathlete?sort=cat.stat:desc` |
+| `/news` | `now.core.api.espn.com/v1/sports/news`, or `site/v2/.../{league}/news` per league |
 
-### Supported Sports & Leagues
-
-The dashboard pulls live data from ESPN for:
-
-- 🏈 **Football** — NFL, College Football, CFL, XFL
-- 🏀 **Basketball** — NBA, WNBA, NCAA Men's/Women's
-- ⚾ **Baseball** — MLB
-- 🏒 **Hockey** — NHL
-- ⚽ **Soccer** — Premier League, La Liga, Serie A, Bundesliga, Ligue 1, MLS, Champions League, and more (220+ leagues)
-- 🎾 **Tennis** — ATP, WTA
-- ⛳ **Golf** — PGA TOUR, LPGA, DP World Tour
-- 🏎️ **Racing** — F1, IndyCar, NASCAR
-- And several others (rugby, lacrosse, cricket, volleyball, etc.)
-
-See the [main repo README](README.md) for the complete sport/league coverage table.
-
----
-
-## Architecture
+## Structure
 
 ```
-dashboard/          ← SvelteKit SPA (static export)
-  public/           Static assets (logos, favicons)
-  src/
-    lib/api/        ESPN client + endpoint mappings
-    lib/charts/     ECharts configurations
-    lib/stores/     Reactive state stores
-    routes/         Pages and components
+src/
+├── lib/
+│   ├── api/
+│   │   ├── espnClient.ts          # fetch wrapper (typed results), debounce, visibility-aware poll, date helpers
+│   │   ├── endpoints.ts           # base URLs, sports/leagues, Explorer endpoint catalog, CDN asset URLs
+│   │   ├── leagues.generated.json # league slugs from docs/data/leagues.json
+│   │   └── sportsData.ts          # raw ESPN types + normalizers (scoreboard, standings, byathlete, news, teams)
+│   ├── charts/                    # ECharts option builders (tree-shaken echarts/core)
+│   ├── components/                # Chart, ScoreCard, StandingsTable, LeaguePicker, TeamLogo, StateBox
+│   └── utils/highlightJson.ts
+└── routes/                        # explorer, dashboard/{scores,standings,stats}, news
 ```
 
-The frontend fetches data **directly from ESPN's public APIs** — no backend proxy needed
-(`Access-Control-Allow-Origin: *` is already set on all ESPN endpoints).
+Regenerate the league list after refreshing `docs/data/leagues.json`:
 
----
+```bash
+python3 - <<'PY'
+import json, re
+d = json.load(open('../docs/data/leagues.json'))['sports']
+out = {s: [re.search(r'/leagues/([^/?]+)', i['$ref']).group(1) for i in v.get('items', [])] for s, v in d.items()}
+json.dump(out, open('src/lib/api/leagues.generated.json', 'w'), indent=1)
+PY
+```
 
-## Known Limitations
+## Notes
 
-- No user authentication
-- No local caching — all data is live-pulled from ESPN
-- Fantasy sports data not included
-- Not affiliated with or endorsed by ESPN
-
----
-
-## Development
-
-See [DASHBOARD_PLAN.md](DASHBOARD_PLAN.md) for the implementation plan.
-
-### Adding new visualizations
-
-1. Add your chart config in `src/lib/charts/`
-2. Create a new page under `src/routes/dashboard/`
-3. Import the chart and ESPN client, render with `<script context="module">` or component-level setup
-
----
-
-*Built as a proof-of-concept for the [Public-ESPN-API](https://github.com/ethanwheatthin/Public-ESPN-API) project.*
+- Normalizers in `sportsData.ts` are defensive — ESPN shapes differ by sport (e.g. team vs athlete competitors, two `byathlete` layouts).
+- If ESPN ever blocks cross-origin requests, route calls through the Nginx container (it already proxies `/api/` to the Django service) or add a proxy location for `site.api.espn.com`.
