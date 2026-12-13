@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-09-30T12:34:55.409984+00:00",
+  "checked_at": "2026-12-13T02:58:08.560503+00:00",
   "sports": {
     "australian-football": {
       "count": 1,
@@ -133,7 +133,7 @@
       ]
     },
     "golf": {
-      "count": 9,
+      "count": 10,
       "items": [
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/golf/leagues/champions-tour?lang=en&region=us"
@@ -161,11 +161,14 @@
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/golf/leagues/womens-olympics-golf?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/golf/leagues/wtgl?lang=en&region=us"
         }
       ]
     },
     "hockey": {
-      "count": 6,
+      "count": 7,
       "items": [
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/hockey-world-cup?lang=en&region=us"
@@ -181,6 +184,9 @@
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/olympics-womens-ice-hockey?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/pwhl?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey?lang=en&region=us"
@@ -462,7 +468,7 @@
       ]
     },
     "soccer": {
-      "count": 218,
+      "count": 220,
       "items": [
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.world?lang=en&region=us"
@@ -477,22 +483,7 @@
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.fa?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.league_cup?lang=en&region=us"
-        },
-        {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.1?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.charity?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.nations?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.friendly?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.1?lang=en&region=us"
@@ -501,10 +492,31 @@
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.nwsl?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.super_cup?lang=en&region=us"
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.copa_del_rey?lang=en&region=us"
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa.conf?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.league_cup?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/concacaf.nations.league?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.nations?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.friendly?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/concacaf.leagues.cup?lang=en&region=us"
@@ -519,73 +531,70 @@
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.shebelieves?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.w.champions_cup?lang=en&region=us"
-        },
-        {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.wchampions?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.europa.conf?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.1?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.1?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.playoff.relegation?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.dfb_pokal?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.coppa_italia?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.super_cup?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.super_cup?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.super_cup?lang=en&region=us"
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.w.champions_cup?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.w.1?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.2?lang=en&region=us"
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.1?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.w.promotion.relegation?lang=en&region=us"
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.fa?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ned.1?lang=en&region=us"
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.copa_del_rey?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/por.1?lang=en&region=us"
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.dfb_pokal?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.coppa_italia?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.coupe_de_france?lang=en&region=us"
         },
         {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ned.1?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/esp.super_cup?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.super_cup?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fra.super_cup?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.playoff.relegation?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ger.super_cup?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.2?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.charity?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.w.promotion.relegation?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/concacaf.womens.championship?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wworldq.uefa?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.friendly.w?lang=en&region=us"
+        },
+        {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/usa.open?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ksa.1?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/concacaf.nations.league?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/conmebol.libertadores?lang=en&region=us"
@@ -613,12 +622,6 @@
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.worldq.ofc?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.friendly.w?lang=en&region=us"
-        },
-        {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wworldq.uefa?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/fifa.wwcq.ply?lang=en&region=us"
@@ -669,7 +672,13 @@
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/aus.w.1?lang=en&region=us"
         },
         {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ksa.1?lang=en&region=us"
+        },
+        {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ksa.kings.cup?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/por.1?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/por.taca.portugal?lang=en&region=us"
@@ -714,9 +723,6 @@
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/concacaf.w.champions_cup?lang=en&region=us"
         },
         {
-          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/concacaf.womens.championship?lang=en&region=us"
-        },
-        {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/uefa.euro?lang=en&region=us"
         },
         {
@@ -748,6 +754,9 @@
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.2?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/mex.w.1?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/global.finalissima?lang=en&region=us"
@@ -1096,6 +1105,9 @@
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ind.1?lang=en&region=us"
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ind.2?lang=en&region=us"
         },
         {
           "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/global.gulf_cup?lang=en&region=us"

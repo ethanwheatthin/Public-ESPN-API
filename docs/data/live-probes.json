@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-09-30T13:41:54.254966+00:00",
+  "checked_at": "2026-12-13T02:58:03.421449+00:00",
   "results": [
     {
       "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard",
@@ -111,6 +111,7 @@
         "isConference",
         "links",
         "name",
+        "promoModule",
         "season",
         "seasons",
         "shortName",
@@ -288,6 +289,7 @@
         "lineupAvailable",
         "links",
         "liveAvailable",
+        "marquee",
         "neutralSite",
         "notes",
         "odds",
@@ -576,6 +578,7 @@
       "status": 200,
       "keys": [
         "events",
+        "groups",
         "leagues",
         "provider",
         "season",

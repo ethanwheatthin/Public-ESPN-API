@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13 — Probe refresh
+
+- Re-ran all three evidence generators against the live APIs; reviewed snapshot diffs.
+- New Core WADL v3 route: `GET /v3/sports/{sport}/{league}/qbr` (live-verified); v3 route count is now 98.
+- Four new league references discovered (356 → 360): `wtgl` (golf), `pwhl` (hockey), `ind.2` and `mex.w.1` (soccer); all live-verified and documented.
+- No endpoint regressions: all documented 200s still 200, documented 404s still 404; three responses gained additive top-level keys (`promoModule`, `marquee`, `groups`).
+- Refreshed dated snapshots (`live-probes.json`, `core-endpoints.json`, `leagues.json`, `core-endpoints.md`) and count references in README/docs.
+- See [probe refresh findings](docs/audit-2026-12-13.md).
+
 ## 2026-09-30 — Endpoint and service audit
 
 - Added a reproducible 509-route Core WADL catalog, 356 league references, and 51 live endpoint probes.

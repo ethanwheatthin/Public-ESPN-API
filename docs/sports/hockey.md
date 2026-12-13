@@ -18,6 +18,7 @@
 | `MEN'S ICE HOCKEY` | Men's Ice Hockey | `olympics-mens-ice-hockey` | `https://sports.core.api.espn.com/v2/sports/hockey/leagues/olympics-mens-ice-hockey` |
 | `WOMEN'S ICE HOCKEY` | Women's Ice Hockey | `olympics-womens-ice-hockey` | `https://sports.core.api.espn.com/v2/sports/hockey/leagues/olympics-womens-ice-hockey` |
 | `CWHOC` | NCAA Women's Hockey | `womens-college-hockey` | `https://sports.core.api.espn.com/v2/sports/hockey/leagues/womens-college-hockey` |
+| `PWHL` | Premier Women's Hockey League | `pwhl` | `https://sports.core.api.espn.com/v2/sports/hockey/leagues/pwhl` |
 
 ---
 
