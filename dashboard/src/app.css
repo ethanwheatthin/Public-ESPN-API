@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+	themes: dark --default;
+}
+
+@theme {
+	--color-espn-red: #d32f2f;
+	--color-espn-accent: #ff5252;
+	--color-espn-dark: #1a1a2e;
+	--color-espn-darker: #0f0f1a;
+}
+
+:root {
+	--color-primary: #d32f2f;
+	--color-primary-content: #ffffff;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #1a1a2e; }
+::-webkit-scrollbar-thumb { background: #d32f2f44; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #d32f2f66; }
+
+body {
+	@apply bg-espn-darker text-gray-100 font-sans;
+	min-height: 100vh;
+}
+
+.panel {
+	@apply bg-espn-dark/60 border border-gray-800 rounded-xl;
+}
+
+.stat-bar {
+	@apply h-2 bg-gray-700 rounded-full overflow-hidden;
+}
+.stat-bar-fill {
+	@apply h-full rounded-full transition-all duration-500;
+}
+
+.chip {
+	@apply px-3 py-1.5 rounded-full text-sm border border-gray-700 text-gray-300 transition-colors whitespace-nowrap;
+}
+.chip:hover {
+	@apply border-espn-red text-espn-red;
+}
+.chip-active {
+	@apply bg-espn-red border-espn-red text-white;
+}
+.chip-active:hover {
+	@apply text-white;
+}
+
+.field {
+	@apply input input-sm bg-espn-dark/60 border-gray-700 w-full;
+}
+.field:focus {
+	@apply border-espn-red;
+}

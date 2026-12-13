@@ -108,3 +108,20 @@ jobs:
         if: always()
         run: docker compose -p espn-ci -f docker-compose.test.yml down
 
+
+  dashboard:
+    name: Dashboard (check + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build

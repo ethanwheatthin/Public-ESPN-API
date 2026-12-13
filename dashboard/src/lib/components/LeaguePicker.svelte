@@ -1,0 +1,45 @@
+<script lang="ts">
+	import { SPORT_INFO, SPORTS_LEAGUES } from '$lib/api/endpoints';
+
+	let {
+		sport = $bindable(),
+		league = $bindable(),
+		sports,
+		leagues
+	}: {
+		sport: string;
+		league: string;
+		/** Sports to offer (default: all with leagues). */
+		sports?: string[];
+		/** Optional per-sport league whitelist. */
+		leagues?: Record<string, string[]>;
+	} = $props();
+
+	const sportList = $derived(sports ?? Object.keys(SPORT_INFO).filter((s) => SPORTS_LEAGUES[s]?.length));
+	const leagueList = $derived(
+		(SPORTS_LEAGUES[sport] ?? []).filter((l) => !leagues?.[sport] || leagues[sport].includes(l.slug))
+	);
+
+	function pickSport(s: string) {
+		sport = s;
+		const allowed = (SPORTS_LEAGUES[s] ?? []).filter((l) => !leagues?.[s] || leagues[s].includes(l.slug));
+		league = allowed[0]?.slug ?? '';
+	}
+</script>
+
+<div class="flex flex-col gap-3">
+	<div class="flex gap-2 overflow-x-auto pb-1">
+		{#each sportList as s}
+			<button class="chip {sport === s ? 'chip-active' : ''}" onclick={() => pickSport(s)}>
+				{SPORT_INFO[s]?.icon} {SPORT_INFO[s]?.name ?? s}
+			</button>
+		{/each}
+	</div>
+	{#if leagueList.length > 1}
+		<select class="select select-sm bg-espn-dark/80 border-gray-700 w-full max-w-xs" bind:value={league} aria-label="League">
+			{#each leagueList as l}
+				<option value={l.slug}>{l.name}</option>
+			{/each}
+		</select>
+	{/if}
+</div>

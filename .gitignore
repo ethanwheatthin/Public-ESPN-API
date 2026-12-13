@@ -15,6 +15,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!dashboard/src/lib/
 lib64/
 parts/
 sdist/
@@ -177,3 +178,8 @@ service-account.json
 *.temp
 .temp/
 tmp/
+
+# Dashboard (SvelteKit)
+dashboard/.svelte-kit/
+dashboard/build/
+dashboard/node_modules/

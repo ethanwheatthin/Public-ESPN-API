@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-13 — Demo dashboard
+
+- Added `dashboard/`: SvelteKit + ECharts demo site with a Live API Explorer (JSON + visual previews) and four live demos — Scoreboard, Standings, Player Stats, News.
+- League pickers generated from `docs/data/leagues.json` (17 sports, 360 leagues).
+- Added `dashboard` service to `docker-compose.yml` (Nginx on :8080) and a CI job running `svelte-check` + build.
+- Fixed root `.gitignore` so `dashboard/src/lib/` is no longer excluded by the Python `lib/` rule.
+
 ## 2026-12-13 — Probe refresh
 
 - Re-ran all three evidence generators against the live APIs; reviewed snapshot diffs.

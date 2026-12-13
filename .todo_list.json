@@ -1,0 +1,62 @@
+[
+  {
+    "id": "task-1",
+    "content": "Scaffold SvelteKit project in dashboard/",
+    "status": "completed"
+  },
+  {
+    "id": "task-2",
+    "content": "Configure tailwind + daisyui",
+    "status": "completed"
+  },
+  {
+    "id": "task-3",
+    "content": "Create ESPN API client (espnClient.ts)",
+    "status": "completed"
+  },
+  {
+    "id": "task-4",
+    "content": "Create sports data type mappings (endpoints.ts)",
+    "status": "completed"
+  },
+  {
+    "id": "task-5",
+    "content": "Build Explorer page UI",
+    "status": "completed"
+  },
+  {
+    "id": "task-6",
+    "content": "Add visual preview toggle for Explorer responses",
+    "status": "completed"
+  },
+  {
+    "id": "task-7",
+    "content": "Build Live Scoreboard dashboard",
+    "status": "completed"
+  },
+  {
+    "id": "task-8",
+    "content": "Build Standings dashboard",
+    "status": "completed"
+  },
+  {
+    "id": "task-9",
+    "content": "Build Player Stats Explorer dashboard",
+    "status": "completed"
+  },
+  {
+    "id": "task-10",
+    "content": "Build News Feed page",
+    "status": "completed"
+  },
+  {
+    "id": "task-11",
+    "content": "Update docker-compose + Dockerfile for dashboard",
+    "status": "completed"
+  },
+  {
+    "id": "task-12",
+    "content": "Add root README.md section for the Dashboard",
+    "status": "completed"
+  }
+]
