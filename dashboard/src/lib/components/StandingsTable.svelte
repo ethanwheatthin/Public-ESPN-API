@@ -18,8 +18,14 @@
 	let sortKey = $state<string | null>(null);
 	let sortDesc = $state(true);
 
+	// In win/loss leagues (NBA, NFL, MLB) ESPN's `points` is an average margin, not standings points.
+	const pointsIsMargin = $derived(
+		group.rows.some((r) => r.stats.winPercent) && !group.rows.some((r) => r.stats.otLosses || r.stats.ties)
+	);
 	const columns = $derived(
-		STANDING_COLUMNS.filter((k) => group.rows.some((r) => r.stats[k] && r.stats[k].display !== '')).slice(0, 7)
+		STANDING_COLUMNS.filter(
+			(k) => !(k === 'points' && pointsIsMargin) && group.rows.some((r) => r.stats[k] && r.stats[k].display !== '')
+		).slice(0, 7)
 	);
 
 	const rows = $derived.by(() => {

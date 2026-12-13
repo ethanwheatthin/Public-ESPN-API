@@ -220,6 +220,17 @@ function parseRow(entry: Obj): StandingRow {
 	};
 }
 
+/** ESPN returns entries unordered: rank by playoff seed when given, else win %, else points. */
+function sortStandings(rows: StandingRow[]): StandingRow[] {
+	const seed = (r: StandingRow) => r.stats.playoffSeed?.value ?? null;
+	if (rows.every((r) => seed(r) != null && seed(r)! > 0)) return [...rows].sort((a, b) => seed(a)! - seed(b)!);
+	return [...rows].sort(
+		(a, b) =>
+			(winPct(b) ?? -1) - (winPct(a) ?? -1) ||
+			(b.stats.points?.value ?? 0) - (a.stats.points?.value ?? 0)
+	);
+}
+
 /** Walk `children` recursively and return every node that has standings entries. */
 export function parseStandings(data: unknown): StandingsGroup[] {
 	const out: StandingsGroup[] = [];
@@ -231,7 +242,7 @@ export function parseStandings(data: unknown): StandingsGroup[] {
 			out.push({
 				name: str(node.name) || str(node.abbreviation) || fallbackName,
 				abbrev: str(node.abbreviation) || undefined,
-				rows: entries.map(parseRow)
+				rows: sortStandings(entries.map(parseRow))
 			});
 		}
 		for (const child of arr(node.children)) walk(child, str(node.name) || fallbackName);
@@ -364,7 +375,8 @@ export interface NewsItem {
 
 export function parseNews(data: unknown): NewsItem[] {
 	if (!isObj(data)) return [];
-	const list = (arr(data.articles).length ? arr(data.articles) : arr(data.feed).length ? arr(data.feed) : arr(data.items)) as Obj[];
+	// site v2 → articles[]; Now API → headlines[] (older docs say feed[])
+	const list = [data.articles, data.headlines, data.feed, data.items].map(arr).find((l) => l.length) as Obj[] | undefined ?? [];
 	return list
 		.map((a, i) => {
 			const links = isObj(a.links) ? a.links : {};

@@ -592,12 +592,14 @@ reference-handling guidance; the PR itself was not merged.
 
 ## Now API News (`now.core.api.espn.com/v1/sports/news`)
 
+> Articles are in `headlines[]` (live-verified 2026-12-13); older captures showed `feed[]`. The response also has `breakingNews`, `timestamp` and `status`.
+
 ```json
 {
   "resultsCount": 1000,
   "resultsLimit": 20,
   "resultsOffset": 0,
-  "feed": [
+  "headlines": [
     {
       "dataSourceIdentifier": "espn_wire_12345",
       "description": "Stephen Curry scores 32 points as Golden State Warriors beat Boston Celtics",
