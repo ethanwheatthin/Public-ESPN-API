@@ -30,7 +30,7 @@ Fix bugs or add features to the Django service. Please include tests for any cod
 ### 🐳 Docker (recommended — one command)
 
 ```bash
-git clone https://github.com/pseudo-r/Public-ESPN-API.git
+git clone https://github.com/ethanwheatthin/Public-ESPN-API.git
 cd Public-ESPN-API
 
 # Copy env file

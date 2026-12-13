@@ -1,6 +1,6 @@
 # Scoreboard date-range workaround
 
-The Python client works around the ESPN regression reported in [#23](https://github.com/pseudo-r/Public-ESPN-API/issues/23):
+The Python client works around the ESPN regression reported in [#23](https://github.com/ethanwheatthin/Public-ESPN-API/issues/23):
 
 ```python
 from clients.espn_client import ESPNClient

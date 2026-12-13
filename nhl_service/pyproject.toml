@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = {text = "MIT"}
 authors = [
-    {name = "Joseph Wilson", email = "jwilson@kloverdevs.ca"}
+    {name = "Ethan Wheatthin", email = "ethanwheatthin@users.noreply.github.com"}
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

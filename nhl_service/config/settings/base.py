@@ -140,7 +140,7 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "Production-ready REST API for NHL sports data — backed by api-web.nhle.com and api.nhle.com/stats/rest.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
-    "CONTACT": {"name": "Joseph Wilson", "email": "jwilson@kloverdevs.ca"},
+    "CONTACT": {"name": "Ethan Wheatthin", "email": "ethanwheatthin@users.noreply.github.com"},
     "LICENSE": {"name": "MIT"},
 }
 

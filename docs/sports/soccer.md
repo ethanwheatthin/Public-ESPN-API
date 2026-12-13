@@ -10,7 +10,7 @@
 
 ## Leagues & Competitions
 
-> This expanded list was compiled from the ESPN API and community contributions. See [issue #7](https://github.com/pseudo-r/Public-ESPN-API/issues/7).
+> This expanded list was compiled from the ESPN API and community contributions. See [issue #7](https://github.com/ethanwheatthin/Public-ESPN-API/issues/7).
 
 ###  International / FIFA
 

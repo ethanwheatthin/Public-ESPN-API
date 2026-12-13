@@ -1,31 +1,13 @@
-<!-- GitAds-Verify: 44FZ4IWPYGNOY6XFRMCK946T5LOIFT23 -->
-
 > **Unofficial project and usage scope:** This repository contains endpoint documentation and reference code. It is not affiliated with or endorsed by the upstream providers and does not offer a hosted API or data service. “Public” describes endpoint reachability, not permission to collect, reuse, or redistribute data. See [project scope and permitted use](PROJECT_SCOPE.md) before using the examples.
 
 # ESPN Public API Documentation
 
 **Disclaimer:** This is documentation for ESPN's undocumented public API. I am not affiliated with ESPN. Use responsibly and follow ESPN's terms of service.
 
-**Project source:** Use [pseudo-r/Public-ESPN-API on GitHub](https://github.com/pseudo-r/Public-ESPN-API) for this project's source and documentation. This repository does not distribute API-key installers or an ESPN API desktop application. Similarly named websites and their download links should not be treated as project releases. See [source verification and reporting guidance](SECURITY.md) and [the reported third-party download concern (#19)](https://github.com/pseudo-r/Public-ESPN-API/issues/19).
+**Project source:** Use [ethanwheatthin/Public-ESPN-API on GitHub](https://github.com/ethanwheatthin/Public-ESPN-API) for this project's source and documentation. This repository does not distribute API-key installers or an ESPN API desktop application. Similarly named websites and their download links should not be treated as project releases. See [source verification and reporting guidance](SECURITY.md) and [the reported third-party download concern (#19)](https://github.com/ethanwheatthin/Public-ESPN-API/issues/19).
 
-[![CI](https://github.com/pseudo-r/Public-ESPN-API/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pseudo-r/Public-ESPN-API/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/pseudo-r/Public-ESPN-API/branch/main/graph/badge.svg)](https://codecov.io/gh/pseudo-r/Public-ESPN-API)
-
----
-
-## ☕ Support This Project
-
-If this documentation has saved you time, consider supporting ongoing development and maintenance:
-
-| Platform | Link |
-|----------|------|
-| ☕ Buy Me a Coffee | [buymeacoffee.com/pseudo_r](https://buymeacoffee.com/pseudo_r) |
-| 💖 GitHub Sponsors | [github.com/sponsors/Kloverdevs](https://github.com/sponsors/Kloverdevs) |
-| 💳 PayPal Donate | [PayPal (CAD)](https://www.paypal.com/donate/?business=H5VPFZ2EHVNBU&no_recurring=0&currency_code=CAD) |
-
-Every contribution helps keep this project updated as ESPN changes their API.
-
----
+[![CI](https://github.com/ethanwheatthin/Public-ESPN-API/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ethanwheatthin/Public-ESPN-API/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/ethanwheatthin/Public-ESPN-API/branch/main/graph/badge.svg)](https://codecov.io/gh/ethanwheatthin/Public-ESPN-API)
 
 ## Table of Contents
 
@@ -68,8 +50,8 @@ See the [complete Core catalog](docs/core-endpoints.md), [live probe results](do
 - **No Authentication Required:** Most endpoints are publicly accessible
 - **Rate Limiting:** Be respectful — no official limits published, but excessive requests may be blocked
 - **Best Practice:** Implement caching and error handling in your applications
-- **`$ref` URLs with `.pvt` domain:** Some Core API responses contain `$ref` URLs pointing to `sports.core.api.espn.pvt` — this is ESPN's internal domain and is not publicly accessible. Replace `.pvt` with `.com` to get a working URL (e.g. `sports.core.api.espn.pvt/v2/...` → `sports.core.api.espn.com/v2/...`). See [#20](https://github.com/pseudo-r/Public-ESPN-API/issues/20).
-- **Season dates may not match event availability:** The dates returned by the seasons/calendar endpoint (e.g. start/end of a soccer season) may not perfectly align with when scoreboard data is available. If the scoreboard returns empty for the reported start date, try a date range closer to when matches actually begin. See [#17](https://github.com/pseudo-r/Public-ESPN-API/issues/17).
+- **`$ref` URLs with `.pvt` domain:** Some Core API responses contain `$ref` URLs pointing to `sports.core.api.espn.pvt` — this is ESPN's internal domain and is not publicly accessible. Replace `.pvt` with `.com` to get a working URL (e.g. `sports.core.api.espn.pvt/v2/...` → `sports.core.api.espn.com/v2/...`). See [#20](https://github.com/ethanwheatthin/Public-ESPN-API/issues/20).
+- **Season dates may not match event availability:** The dates returned by the seasons/calendar endpoint (e.g. start/end of a soccer season) may not perfectly align with when scoreboard data is available. If the scoreboard returns empty for the reported start date, try a date range closer to when matches actually begin. See [#17](https://github.com/ethanwheatthin/Public-ESPN-API/issues/17).
 
 ---
 
@@ -483,7 +465,7 @@ Base: `sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}`
 
 ### Common Query Parameters
 
-**Date-range regression, verified 2026-09-30 ([#23](https://github.com/pseudo-r/Public-ESPN-API/issues/23)):** Site v2 MLB and NFL scoreboards currently return HTTP 400 for `dates=YYYYMMDD-YYYYMMDD`, including a same-day range. The Python client and ingestion API now provide a [tested daily-fetch workaround](docs/scoreboard-date-ranges.md) for inclusive ranges up to 31 days. For direct HTTP requests, request one day at a time with `dates=YYYYMMDD`, combine results, and deduplicate by event `id`. The MLB single-day request for `20260919` returned 15 events. Alternatively, the Core MLB events endpoint returned 94 references for `20260919-20260925` with `limit=1000`; follow pagination and `$ref` links. Core `items` are not interchangeable with Site scoreboard `events`. Other sports may behave differently; do not assume range support from the parameter syntax alone.
+**Date-range regression, verified 2026-09-30 ([#23](https://github.com/ethanwheatthin/Public-ESPN-API/issues/23)):** Site v2 MLB and NFL scoreboards currently return HTTP 400 for `dates=YYYYMMDD-YYYYMMDD`, including a same-day range. The Python client and ingestion API now provide a [tested daily-fetch workaround](docs/scoreboard-date-ranges.md) for inclusive ranges up to 31 days. For direct HTTP requests, request one day at a time with `dates=YYYYMMDD`, combine results, and deduplicate by event `id`. The MLB single-day request for `20260919` returned 15 events. Alternatively, the Core MLB events endpoint returned 94 references for `20260919-20260925` with `limit=1000`; follow pagination and `$ref` links. Core `items` are not interchangeable with Site scoreboard `events`. Other sports may behave differently; do not assume range support from the parameter syntax alone.
 
 ```bash
 # Site API workaround: one day, without a hyphen

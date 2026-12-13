@@ -424,7 +424,7 @@ Collection resources such as drives and linescores can include `count`,
 `entries`; do not apply a single collection parser to every resource.
 
 The event-schema addition was proposed by **Chinmay Khachane** in
-[PR #22](https://github.com/pseudo-r/Public-ESPN-API/pull/22). Integrated manually
+[PR #22](https://github.com/ethanwheatthin/Public-ESPN-API/pull/22). Integrated manually
 with a corrected README table row, a shorter freshly verified example, and
 reference-handling guidance; the PR itself was not merged.
 
