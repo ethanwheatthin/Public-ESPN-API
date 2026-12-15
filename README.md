@@ -6,8 +6,6 @@
 
 **Project source:** Use [ethanwheatthin/Public-ESPN-API on GitHub](https://github.com/ethanwheatthin/Public-ESPN-API) for this project's source and documentation. This repository does not distribute API-key installers or an ESPN API desktop application. Similarly named websites and their download links should not be treated as project releases. See [source verification and reporting guidance](SECURITY.md) and [the reported third-party download concern (#19)](https://github.com/ethanwheatthin/Public-ESPN-API/issues/19).
 
-[![CI](https://github.com/ethanwheatthin/Public-ESPN-API/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ethanwheatthin/Public-ESPN-API/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/ethanwheatthin/Public-ESPN-API/branch/main/graph/badge.svg)](https://codecov.io/gh/ethanwheatthin/Public-ESPN-API)
 [![Live demo](https://img.shields.io/badge/live%20demo-workers.dev-1E5E46)](https://public-espn-api.portfoliopulse-api.workers.dev/)
 
 **Live demo:** [public-espn-api.portfoliopulse-api.workers.dev](https://public-espn-api.portfoliopulse-api.workers.dev/) — try the endpoints in your browser. See [Demo Dashboard](#demo-dashboard).
