@@ -6,9 +6,9 @@
 
 **Project source:** Use [ethanwheatthin/Public-ESPN-API on GitHub](https://github.com/ethanwheatthin/Public-ESPN-API) for this project's source and documentation. This repository does not distribute API-key installers or an ESPN API desktop application. Similarly named websites and their download links should not be treated as project releases. See [source verification and reporting guidance](SECURITY.md) and [the reported third-party download concern (#19)](https://github.com/ethanwheatthin/Public-ESPN-API/issues/19).
 
-[![Live demo](https://img.shields.io/badge/live%20demo-workers.dev-1E5E46)](https://public-espn-api.portfoliopulse-api.workers.dev/)
+[![Live demo](https://img.shields.io/badge/live%20demo-workers.dev-1E5E46)](https://public-espn-api.ethanwheatthin-dev.workers.dev/)
 
-**Live demo:** [public-espn-api.portfoliopulse-api.workers.dev](https://public-espn-api.portfoliopulse-api.workers.dev/) — try the endpoints in your browser. See [Demo Dashboard](#demo-dashboard).
+**Live demo:** [public-espn-api.ethanwheatthin-dev.workers.dev](https://public-espn-api.ethanwheatthin-dev.workers.dev/) — try the endpoints in your browser. See [Demo Dashboard](#demo-dashboard).
 
 ## Table of Contents
 
@@ -516,7 +516,7 @@ curl "https://sports.core.api.espn.com/v2/sports/baseball/leagues/mlb/events?dat
 
 ## Demo Dashboard
 
-**Live:** **[https://public-espn-api.portfoliopulse-api.workers.dev/](https://public-espn-api.portfoliopulse-api.workers.dev/)**, deployed from `main` on Cloudflare Workers. This is the only demo deployment published by this project.
+**Live:** **[https://public-espn-api.ethanwheatthin-dev.workers.dev/](https://public-espn-api.ethanwheatthin-dev.workers.dev/)**, deployed from `main` on Cloudflare Workers. This is the only demo deployment published by this project.
 
 `dashboard/` is a SvelteKit + ECharts demo site built on the endpoints in this document. It calls ESPN directly from the browser — no API key, no backend required, no caching (every view is a live request). The site serves only static pages; it does not host, store or proxy ESPN data, so it is not a hosted data service (see [project scope](PROJECT_SCOPE.md)).
 
